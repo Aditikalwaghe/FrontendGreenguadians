@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GreenGuardians | Contact Us</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link href="https://fonts.cdnfonts.com/css/poppins" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: url('img.jpg') center/cover no-repeat;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .donation-box {
+      background: rgba(0, 65, 12, 0.45);
+      padding: 25px 30px;
+      border-radius: 18px;
+      width: 380px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+      text-align: center;
+    }
+
+    .donation-box h2 {
+      color: #fff;
+      margin-bottom: 10px;
+      font-size: 1.6em;
+    }
+
+    .donation-box p {
+      color: #f3f3f3;
+      margin-bottom: 15px;
+      font-size: 0.95em;
+    }
+
+    .donation-form {
+      text-align: left;
+      max-width: 100%;
+      margin: 0 auto;
+    }
+
+    .donation-form .input-group {
+      margin-bottom: 12px;
+    }
+
+    .donation-form label {
+      display: block;
+      color: #fff;
+      font-weight: 500;
+      font-size: 0.85em;
+      margin-bottom: 3px;
+    }
+
+    .donation-form input,
+    .donation-form select {
+      width: 100%;
+      padding: 8px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 0.85em;
+      outline: none;
+    }
+
+    .donation-form input:focus,
+    .donation-form select:focus {
+      border-color: #27ae60;
+      box-shadow: 0 0 6px rgba(39, 174, 96, 0.5);
+    }
+
+    .donation-form button {
+      width: 100%;
+      padding: 8px;
+      font-size: 0.95em;
+      background-color: #27ae60;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+      margin-top: 8px;
+    }
+
+    .donation-form button:hover {
+      background-color: #2ecc71;
+    }
+
+    .payment-qrcode {
+      margin-top: 15px;
+      text-align: center;
+      display: none;
+    }
+
+    .payment-qrcode img {
+      width: 150px;
+      height: 150px;
+      margin-bottom: 10px;
+    }
+
+    .receipt {
+      margin-top: 15px;
+      background: rgba(255,255,255,0.9);
+      padding: 10px;
+      border-radius: 10px;
+      display: none;
+      text-align: left;
+      font-size: 0.9em;
+      color: #000;
+    }
+    /* Complete Payment Button */
+.btn-complete {
+    padding: 12px 25px;
+    font-size: 16px;
+    font-weight: bold;
+    color: #fff;
+    background: linear-gradient(90deg, #2ecc71, #27ae60);
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    transition: all 0.3s ease;
+}
+
+.btn-complete:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+}
+
+/* Receipt Popup */
+.popup-receipt {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 400px;
+    background: rgba(255,255,255,0.95);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+    z-index: 1000;
+    text-align: center;
+}
+
+.popup-receipt h2 {
+    margin-bottom: 20px;
+    color: #27ae60;
+}
+
+.popup-receipt p {
+    font-size: 16px;
+    margin: 8px 0;
+    color: #333;
+}
+
+/* Close Button */
+.close-receipt {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 24px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #27ae60;
+}
+
+  </style>
+</head>
+<body>
+
+  <header>
+        <div class="navigation">
+            <input type="checkbox" id="check">
+            <label for="check" class="check_btn">
+                <i class="fas fa-bars"></i>
+            </label>
+            <label class="logo">GREEN GUARDIANS</label>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a  href="contact.html">Contact</a></li>
+                <li><a class="active" href="donation.html">Donate</a></li>
+                <li><button class="btnLogin-popup">Login</button></li>
+            </ul>
+        </div>
+    </header>
+
+  <div class="donation-box">
+    <h2>Donate Now</h2>
+    <p>Support our mission to protect the environment.</p>
+
+    <form class="donation-form" id="donationForm" novalidate>
+      <div class="input-group">
+        <label for="donorName">Full Name</label>
+        <input type="text" id="donorName" name="donorName" placeholder="Enter your name" required>
+      </div>
+
+      <div class="input-group">
+        <label for="donorEmail">Email Address</label>
+        <input type="email" id="donorEmail" name="donorEmail" placeholder="Enter your email" required>
+      </div>
+
+      <div class="input-group">
+        <label for="donationAmount">Donation Amount (USD)</label>
+        <input type="number" id="donationAmount" name="donationAmount" placeholder="Enter amount" min="1" required>
+      </div>
+
+      <div class="input-group">
+        <label for="paymentMethod">Payment Method</label>
+        <select id="paymentMethod" name="paymentMethod" required>
+          <option value="" disabled selected>Select payment method</option>
+          <option value="paypal">PayPal</option>
+          <option value="creditCard">Credit Card</option>
+          <option value="upi">UPI</option>
+        </select>
+      </div>
+
+      <button type="submit">Proceed to Pay</button>
+    </form>
+
+ <div id="qrContainer" style="display:none; text-align:center; margin-top:20px;">
+    <h3>Payment Instructions</h3>
+
+    <!-- PayPal QR -->
+    <div id="paypalDiv" class="payment-method" style="display:none;">
+        <p>Scan this PayPal QR code or send payment to: <strong>paypal@example.com</strong></p>
+        <img src="paypal-qr.png" alt="PayPal QR" style="width:250px; height:250px; border-radius:15px; box-shadow:0 4px 10px rgba(0,0,0,0.2);">
+    </div>
+
+    <!-- Credit Card Instructions -->
+    <div id="creditCardDiv" class="payment-method" style="display:none;">
+        <p>Use these Credit Card details for payment:</p>
+        <p><strong>Card Number:</strong> 1234 5678 9012 3456</p>
+        <p><strong>Expiry:</strong> 12/25</p>
+        <p><strong>CVV:</strong> 123</p>
+    </div>
+
+    <!-- UPI Instructions -->
+    <div id="upiDiv" class="payment-method" style="display:none;">
+        <p>Send your donation using UPI ID: <strong>donation@upi</strong></p>
+    </div>
+
+    <br>
+    <button id="completePayment" class="btn-complete">I have completed payment</button>
+</div>
+
+<!-- Receipt Popup -->
+<div id="receiptPopup" class="popup-receipt">
+    <span class="close-receipt">&times;</span>
+    <h2>Donation Receipt</h2>
+    <p><strong>Name:</strong> <span id="recName"></span></p>
+    <p><strong>Email:</strong> <span id="recEmail"></span></p>
+    <p><strong>Amount:</strong> $<span id="recAmount"></span></p>
+    <p><strong>Payment Method:</strong> <span id="recMethod"></span></p>
+</div>
+
+  <script>
+const donationForm = document.getElementById('donationForm');
+const qrContainer = document.getElementById('qrContainer');
+const completeBtn = document.getElementById('completePayment');
+const receiptPopup = document.getElementById('receiptPopup');
+
+// Payment method divs
+const paypalDiv = document.getElementById('paypalDiv');
+const creditCardDiv = document.getElementById('creditCardDiv');
+const upiDiv = document.getElementById('upiDiv');
+
+donationForm.addEventListener('submit', function(event) {
+    event.preventDefault();
+
+    const name = document.getElementById('donorName').value.trim();
+    const email = document.getElementById('donorEmail').value.trim();
+    const amount = document.getElementById('donationAmount').value.trim();
+    const method = document.getElementById('paymentMethod').value;
+
+    if(name === "" || email === "" || amount === "" || method === "") {
+        alert("Please fill out all fields correctly!");
+        return;
+    }
+
+    // Hide all payment method divs first
+    paypalDiv.style.display = 'none';
+    creditCardDiv.style.display = 'none';
+    upiDiv.style.display = 'none';
+
+    // Show only selected payment method
+    if(method === 'paypal') paypalDiv.style.display = 'block';
+    else if(method === 'creditCard') creditCardDiv.style.display = 'block';
+    else if(method === 'upi') upiDiv.style.display = 'block';
+
+    qrContainer.style.display = 'block'; // show QR container
+});
+
+completeBtn.addEventListener('click', function() {
+    // Fill receipt
+    document.getElementById('recName').textContent = document.getElementById('donorName').value;
+    document.getElementById('recEmail').textContent = document.getElementById('donorEmail').value;
+    document.getElementById('recAmount').textContent = document.getElementById('donationAmount').value;
+    document.getElementById('recMethod').textContent = document.getElementById('paymentMethod').value;
+
+    qrContainer.style.display = 'none'; // hide QR container
+    receiptPopup.style.display = 'block'; // show receipt popup
+});
+
+// Close receipt popup
+document.querySelector('.close-receipt').addEventListener('click', function() {
+    receiptPopup.style.display = 'none';
+});
+
+</script>
+</body>
+</html>
